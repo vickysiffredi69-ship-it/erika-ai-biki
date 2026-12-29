@@ -106,6 +106,20 @@
   .setup-body .hint{color:var(--muted);font-size:.8rem;line-height:1.55;margin:10px 0 0}
   .setup-row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
   .connect{background:var(--green);color:#04150a;border:0;border-radius:999px;padding:11px 22px;font-weight:800}
+  .save-now{background:transparent;color:var(--green);border:1px solid var(--green-d);border-radius:999px;padding:11px 18px;font-weight:700}
+  .forget{background:transparent;color:var(--red);border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-weight:700}
+  .forget[hidden]{display:none}
+  .save-row{display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px 14px;
+    border:1px solid var(--green-d);border-radius:14px;background:#0c1a10}
+  .save-row .save-text{flex:1;min-width:0}
+  .save-row .save-text b{display:block;font-size:.95rem}
+  .save-row .save-text span{display:block;color:var(--muted);font-size:.82rem;line-height:1.45;margin-top:2px}
+  .save-toggle{flex:none;width:56px;height:32px;min-height:32px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);position:relative;padding:0;transition:background .2s,border-color .2s}
+  .save-toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+    background:var(--muted);transition:transform .2s,background .2s}
+  .save-toggle[aria-pressed="true"]{background:var(--green);border-color:var(--green)}
+  .save-toggle[aria-pressed="true"]::after{transform:translateX(24px);background:#04150a}
   #setupStatus{font-size:.86rem;color:var(--muted);line-height:1.45}
   #setupStatus.ok{color:var(--green)} #setupStatus.bad{color:var(--red)}
 
@@ -139,7 +153,7 @@
   /* ---------- WEBSITE SECTIONS ---------- */
   .site-sections{display:none}
   body.site .site-sections{display:block}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px 72px}
   section{padding:64px 0 8px}
   h2{font-size:clamp(1.7rem,4.5vw,2.4rem);margin:0;font-weight:700;letter-spacing:-.01em}
   h2 .it{font-family:'Playfair Display',serif;font-style:italic;color:var(--green);font-weight:600}
@@ -245,13 +259,24 @@
         <input id="fishKey" type="password" autocomplete="off" placeholder="Fish Audio key">
         <label for="fishVoice">Fish voice ID (from fish.audio/m/…)</label>
         <input id="fishVoice" type="text" autocomplete="off" placeholder="Erika's Fish voice ID">
+        <div class="save-row">
+          <div class="save-text">
+            <b>Save keys on this phone</b>
+            <span>Paste 1 time only. Next time Erika loads your key herself — no paste again.</span>
+          </div>
+          <button class="save-toggle" id="saveToggle" type="button" aria-pressed="true"
+            aria-label="Save keys on this phone"></button>
+        </div>
         <div class="setup-row">
-          <button class="connect" id="connectBtn" type="button">Connect &amp; test</button>
+          <button class="connect" id="connectBtn" type="button">Connect, test &amp; save</button>
+          <button class="save-now" id="saveNowBtn" type="button">Save keys now</button>
+          <button class="forget" id="forgetBtn" type="button" hidden>Forget saved keys</button>
           <span id="setupStatus" role="status"></span>
         </div>
-        <p class="hint">Keys stay in this tab only — never saved, never sent anywhere except
-          Gemini / OpenAI / Groq / Fish directly from your phone. Close the tab and they are gone.
-          Without a Fish voice, Erika speaks with her own recorded clips. Never a standard robot voice.</p>
+        <p class="hint">Saved keys stay only in this browser on this phone — never sent anywhere except
+          Gemini / OpenAI / Groq / Fish directly from your phone. Tap “Forget saved keys” to delete them.
+          Do not save on a shared phone. Without a Fish voice, Erika speaks with her own recorded clips.
+          Never a standard robot voice.</p>
       </div>
     </div>
 
@@ -287,42 +312,7 @@
     </div>
   </section>
 
-  <section id="more">
-    <h2>Biki's <span class="it">world</span></h2>
-    <p class="sec-sub">The two things Erika keeps an eye on.</p>
-    <div class="duo">
-      <div class="card">
-        <h3>Savings goal</h3>
-        <div class="goal-big">₹10,000 <span>in 1 month</span></div>
-        <p>₹334 a day, or ₹2,500 a week. First milestone: ₹2,500 this week. Erika will troll you if you skip.</p>
-        <div class="bar" aria-hidden="true"><i id="goalBar"></i></div>
-        <p id="goalText">₹0 saved · 0% · ₹10,000 to go</p>
-        <div class="goal-row">
-          <input id="goalInput" type="number" min="1" inputmode="numeric" placeholder="Amount ₹" aria-label="Amount saved in rupees">
-          <button id="goalAdd" type="button">Add saving</button>
-          <button id="goalDay" type="button" style="background:transparent;color:var(--green);border:1px solid var(--line)">+ ₹334 today</button>
-        </div>
-        <p style="font-size:.84rem">Counts for this visit only — tell Erika in chat to keep the real record.</p>
-      </div>
-      <div class="card sideb">
-        <div class="rain">Side B</div>
-        <h3>Rainy-laundromat anime</h3>
-        <p>Haru + Mina, built one short part at a time toward a 30-minute film.</p>
-        <ul>
-          <li><b>Part 1</b> · Silent Routine</li>
-          <li><b>Part 2</b> · Lights Out</li>
-          <li><b>Part 3</b> · draft cut</li>
-          <li><b>Part 4</b> · Next Track — “Tomorrow. Platform 2. Don't be late.”</li>
-          <li><b>Part 5</b> · Platform Morning — next, when Biki says go</li>
-        </ul>
-      </div>
-    </div>
-  </section>
 
-  <footer>
-    <div><span class="fname">Erika AI Biki Companion</span> — name always Erika.<br>Her own voice only, never changed. Face and body unchanged.</div>
-    <div>Made for Biki · Ears: Whisper · Brain: Gemini / OpenAI<br>Voice: Fish Audio / her clips · Face: Erika on black</div>
-  </footer>
 </div>
 </div>
 
@@ -335,8 +325,12 @@
      Voice: Fish Audio clone (your key + voice id) for her exact
      words, otherwise her own recorded mood clips. Never standard TTS.
      Face: Erika's animated image, unchanged.
-     Keys live in memory for this tab only. No canned brain: with
-     no key connected, Erika does not fake an answer. */
+     Keys: paste 1 time — with "Save on this phone" on (default),
+     a key that passes its test is kept in this browser on this
+     phone and auto-loaded next visit. Forget deletes it. Keys
+     are never sent anywhere except the APIs above, direct.
+     No canned brain: with no key connected, Erika does not
+     fake an answer. */
   var OPENING_VOICE_URL =
     "https://drive.google.com/uc?id=1CJCQ_cx_jwVKB2Gs6bJrw8BfpBkchU9-&export=download";
   var CLIPS = {
@@ -368,8 +362,42 @@
   var currentBlobUrl = null;
   var driveFailed = false;
 
-  /* keys + conversation: this tab only, never persisted */
+  /* keys: saved on this phone only when Biki keeps save ON */
   var cfg = {brainKey:"", brainKind:"", groqKey:"", fishKey:"", fishVoice:""};
+  var STORE_KEY = "erika-saved-keys-v1";
+  var saveOnPhone = true;      /* 1-time paste: ON by default */
+  var hasSavedKeys = false;    /* a saved copy exists on this phone */
+  var loadedSavedKeys = false; /* this visit auto-loaded that copy */
+  function persistKeys(){
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({
+        brainKey:cfg.brainKey, groqKey:cfg.groqKey,
+        fishKey:cfg.fishKey, fishVoice:cfg.fishVoice}));
+      hasSavedKeys = true;
+      return true;
+    } catch(e){ return false; }
+  }
+  function eraseSavedKeys(){
+    try { window.localStorage.removeItem(STORE_KEY); } catch(e){}
+    hasSavedKeys = false;
+    loadedSavedKeys = false;
+  }
+  function loadSavedKeys(){
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var s = JSON.parse(raw);
+      if (!s || !s.brainKey) return false;
+      cfg.brainKey = String(s.brainKey);
+      cfg.brainKind = brainKindOf(cfg.brainKey);
+      cfg.groqKey = String(s.groqKey || "");
+      cfg.fishKey = String(s.fishKey || "");
+      cfg.fishVoice = String(s.fishVoice || "");
+      hasSavedKeys = true;
+      loadedSavedKeys = true;
+      return true;
+    } catch(e){ return false; }
+  }
   var history = [];   /* {role:"user"|"erika", text} */
   var busy = false;
 
@@ -686,7 +714,7 @@
     if (!text || busy) return;
     addMsg("biki", text);
     if (!cfg.brainKey){
-      sysMsg("Erika's brain is not connected yet, Biki. Paste your Gemini or OpenAI key in Setup above — she will not fake an answer.");
+      sysMsg("Erika's brain is not connected yet, Biki. Paste your Gemini or OpenAI key 1 time in Setup above — she saves it on this phone and will not fake an answer.");
       setStep("brain","err");
       openSetup();
       return;
@@ -813,10 +841,72 @@
     var open = s.classList.toggle("open");
     this.setAttribute("aria-expanded", open ? "true" : "false");
   });
+  function refreshSaveUI(){
+    var t = document.getElementById("saveToggle");
+    t.setAttribute("aria-pressed", saveOnPhone ? "true" : "false");
+    document.getElementById("forgetBtn").hidden = !hasSavedKeys;
+    document.getElementById("connectBtn").textContent =
+      saveOnPhone ? "Connect, test & save" : "Connect & test";
+  }
+  document.getElementById("saveToggle").addEventListener("click", function(){
+    saveOnPhone = !saveOnPhone;
+    if (!saveOnPhone && hasSavedKeys){
+      eraseSavedKeys();
+      setupStatus.textContent = "Save OFF — saved keys deleted from this phone. Key works this visit only.";
+      setupStatus.className = "";
+    } else {
+      setupStatus.textContent = saveOnPhone
+        ? "Save ON — paste 1 time, Erika remembers on this phone."
+        : "Save OFF — key works this visit only, nothing saved.";
+      setupStatus.className = "";
+    }
+    refreshSaveUI();
+    refreshSetupState();
+  });
+  document.getElementById("saveNowBtn").addEventListener("click", function(){
+    cfg.brainKey = document.getElementById("brainKey").value.trim();
+    cfg.brainKind = cfg.brainKey ? brainKindOf(cfg.brainKey) : "";
+    cfg.groqKey = document.getElementById("groqKey").value.trim();
+    cfg.fishKey = document.getElementById("fishKey").value.trim();
+    cfg.fishVoice = document.getElementById("fishVoice").value.trim();
+    if (!cfg.brainKey){
+      setupStatus.textContent = "Paste a Gemini or OpenAI key first, Biki — then Save.";
+      setupStatus.className = "bad";
+      return;
+    }
+    saveOnPhone = true;
+    loadedSavedKeys = false;
+    if (persistKeys()){
+      setupStatus.textContent = "Saved ✓ on this phone. Next time Erika loads it herself — no paste.";
+      setupStatus.className = "ok";
+    } else {
+      setupStatus.textContent = "This browser blocked saving. Key works this visit only.";
+      setupStatus.className = "bad";
+    }
+    refreshSaveUI();
+    refreshSetupState();
+  });
+  document.getElementById("forgetBtn").addEventListener("click", function(){
+    eraseSavedKeys();
+    cfg = {brainKey:"", brainKind:"", groqKey:"", fishKey:"", fishVoice:""};
+    ["brainKey","groqKey","fishKey","fishVoice"].forEach(function(id){
+      document.getElementById(id).value = "";
+    });
+    setupStatus.textContent = "Saved keys forgotten, Biki. Paste a key to connect again.";
+    setupStatus.className = "";
+    setStep("brain","");
+    document.getElementById("brainSub").textContent = "not connected";
+    document.getElementById("earsSub").textContent = "browser mic";
+    setStep("ears","");
+    refreshSaveUI();
+    refreshSetupState();
+  });
   function refreshSetupState(){
     var st = document.getElementById("setupState");
     if (cfg.brainKey){
-      st.textContent = (cfg.brainKind === "openai" ? "OpenAI" : "Gemini") + " brain connected";
+      st.textContent = (cfg.brainKind === "openai" ? "OpenAI" : "Gemini") +
+        (loadedSavedKeys ? " brain saved ✓ ready" :
+         hasSavedKeys ? " brain connected + saved ✓" : " brain connected");
       st.className = "st ok";
       document.getElementById("brainSub").textContent =
         cfg.brainKind === "openai" ? "gpt-4o-mini" : "gemini-2.5-flash";
@@ -838,6 +928,7 @@
     cfg.groqKey = document.getElementById("groqKey").value.trim();
     cfg.fishKey = document.getElementById("fishKey").value.trim();
     cfg.fishVoice = document.getElementById("fishVoice").value.trim();
+    loadedSavedKeys = false;
     refreshSetupState();
     if (!cfg.brainKey){
       setupStatus.textContent = "Paste a Gemini or OpenAI key first, Biki.";
@@ -853,13 +944,23 @@
       : fetchJSON("https://generativelanguage.googleapis.com/v1beta/models",
           {headers:{"x-goog-api-key": cfg.brainKey}}, 20000);
     test.then(function(){
-      setupStatus.textContent = "Connected. Erika's brain is live — talk to her, Biki.";
+      /* Save only a key that passed its test — 1 time paste. */
+      var savedNow = saveOnPhone ? persistKeys() : false;
+      if (saveOnPhone && savedNow){
+        setupStatus.textContent = "Connected + saved ✓ Next time no paste — just talk, Biki.";
+      } else if (saveOnPhone && !savedNow){
+        setupStatus.textContent = "Connected, but this browser blocked saving. Key works this visit only.";
+      } else {
+        setupStatus.textContent = "Connected. Erika's brain is live — talk to her, Biki.";
+      }
       setupStatus.className = "ok";
+      refreshSaveUI();
       refreshSetupState();
-      sysMsg("Brain connected (" + (cfg.brainKind === "openai" ? "OpenAI" : "Gemini") +
-        "). Now talk to Erika — mic or type.");
+      sysMsg("Brain connected (" + (cfg.brainKind === "openai" ? "OpenAI" : "Gemini") + ")" +
+        (savedNow ? " and saved on this phone. Next time, no paste." : ".") +
+        " Now talk to Erika — mic or type.");
     }).catch(function(err){
-      setupStatus.textContent = "Key test failed: " + err.message;
+      setupStatus.textContent = "Key test failed — not saved: " + err.message;
       setupStatus.className = "bad";
       setStep("brain","err");
     });
@@ -905,31 +1006,25 @@
   modeApp.addEventListener("click", function(){ setMode(false); });
   modeSite.addEventListener("click", function(){ setMode(true); });
 
-  /* ---------- savings (this visit only) ---------- */
-  var saved = 0, GOAL = 10000;
-  var bar = document.getElementById("goalBar"), goalText = document.getElementById("goalText");
-  function renderGoal(){
-    var pct = Math.min(100, Math.round(saved / GOAL * 100));
-    bar.style.width = pct + "%";
-    goalText.textContent = "₹" + saved.toLocaleString("en-IN") + " saved · " + pct +
-      "% · ₹" + Math.max(0, GOAL - saved).toLocaleString("en-IN") + " to go" +
-      (saved >= GOAL ? " — goal done, hero!" : "");
-  }
-  function addSaving(n){
-    if (!n || n <= 0) return;
-    saved += n; renderGoal();
-    playClip("savings");
-  }
-  document.getElementById("goalAdd").addEventListener("click", function(){
-    var inp = document.getElementById("goalInput");
-    addSaving(parseInt(inp.value, 10)); inp.value = "";
-  });
-  document.getElementById("goalDay").addEventListener("click", function(){ addSaving(334); });
-  renderGoal();
 
-  /* ---------- opening ---------- */
+  /* ---------- opening: auto-load the 1-time saved key ---------- */
+  var hadSaved = loadSavedKeys();
+  if (hadSaved){
+    document.getElementById("brainKey").value = cfg.brainKey;
+    document.getElementById("groqKey").value = cfg.groqKey;
+    document.getElementById("fishKey").value = cfg.fishKey;
+    document.getElementById("fishVoice").value = cfg.fishVoice;
+    setupStatus.textContent = "Saved key loaded from this phone ✓ Just talk, Biki — no paste.";
+    setupStatus.className = "ok";
+  }
+  refreshSaveUI();
+  refreshSetupState();
+  if (!hadSaved) openSetup(); /* first time: show paste-1-time + save */
   addMsg("erika", OPENING_TEXT, "Erika · mood happy · her own voice");
-  sysMsg("Connect Erika's brain in Setup (Gemini or OpenAI key), then press the mic and talk. No key, no fake answers.");
+  sysMsg(hadSaved
+    ? "Saved " + (cfg.brainKind === "openai" ? "OpenAI" : "Gemini") +
+      " key loaded ✓ Erika is ready — press the mic and talk, Biki."
+    : "Paste your Gemini or OpenAI key 1 time in Setup and tap Connect — Erika saves it on this phone, next time no paste. No key, no fake answers.");
   playClip("opening");
 })();
 </script>
